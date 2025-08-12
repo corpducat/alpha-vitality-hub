@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - Confidex</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: 'hsl(210 82% 25%)',
+                            light: 'hsl(210 70% 35%)',
+                            dark: 'hsl(210 90% 15%)'
+                        },
+                        graphite: {
+                            DEFAULT: 'hsl(210 15% 25%)',
+                            light: 'hsl(210 15% 35%)',
+                            dark: 'hsl(210 20% 15%)'
+                        },
+                        gold: {
+                            DEFAULT: 'hsl(45 85% 58%)',
+                            light: 'hsl(45 80% 68%)',
+                            dark: 'hsl(45 90% 48%)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --background: 0 0% 98%;
+            --foreground: 210 20% 15%;
+            --navy: 210 82% 25%;
+            --gold: 45 85% 58%;
+        }
+        
+        .bg-navy { background-color: hsl(var(--navy)); }
+        .bg-gold { background-color: hsl(var(--gold)); }
+        .text-navy { color: hsl(var(--navy)); }
+        .text-gold { color: hsl(var(--gold)); }
+        .text-white { color: white; }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            outline: none;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, hsl(45 85% 58%), hsl(45 80% 68%));
+            color: hsl(210 20% 15%);
+            padding: 0.75rem 2rem;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: hsl(var(--navy));
+            padding: 0.5rem 1rem;
+            border: 1px solid hsl(var(--navy));
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur">
+        <div class="container mx-auto px-8 flex h-16 items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="h-8 w-8 rounded-lg bg-gradient-to-r from-navy to-navy-light"></div>
+                <span class="text-xl font-bold text-navy">Confidex</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-colors">Home</a>
+                <a href="education.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-colors">Education</a>
+                <a href="news.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-colors">News</a>
+                <a href="shop.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-colors">Shop</a>
+                <a href="methods.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-colors">Methods</a>
+                <a href="intimacy.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-colors">Intimacy</a>
+                <a href="courses.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-colors">Courses</a>
+                <a href="forum.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-colors">Forum</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-4">
+                <a href="cart.html" class="btn btn-outline relative">
+                    <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                    </svg>
+                    Cart
+                    <span class="absolute -top-2 -right-2 bg-gold text-navy text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 404 Content -->
+    <section class="min-h-[80vh] flex items-center justify-center bg-gray-50">
+        <div class="container mx-auto px-8 text-center">
+            <div class="max-w-2xl mx-auto">
+                <!-- 404 Icon -->
+                <div class="mb-8">
+                    <div class="w-32 h-32 mx-auto bg-gradient-to-br from-navy to-navy-light rounded-full flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 404 Text -->
+                <h1 class="text-6xl font-bold text-navy mb-4">404</h1>
+                <h2 class="text-3xl font-bold text-navy mb-4">Page Not Found</h2>
+                <p class="text-xl text-gray-600 mb-8">Sorry, the page you're looking for doesn't exist or has been moved.</p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="index.html" class="btn btn-gold text-lg px-8">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        Go Home
+                    </a>
+                    <a href="shop.html" class="btn btn-outline text-lg px-8">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        Browse Shop
+                    </a>
+                </div>
+
+                <!-- Popular Pages -->
+                <div class="text-left bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-lg font-semibold text-navy mb-4">Popular Pages</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <a href="education.html" class="block text-gray-600 hover:text-navy transition-colors">
+                                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.168 18.477 18.582 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                                Education Resources
+                            </a>
+                            <a href="methods.html" class="block text-gray-600 hover:text-navy transition-colors">
+                                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                                Health Methods
+                            </a>
+                        </div>
+                        <div class="space-y-2">
+                            <a href="courses.html" class="block text-gray-600 hover:text-navy transition-colors">
+                                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                                Online Courses
+                            </a>
+                            <a href="forum.html" class="block text-gray-600 hover:text-navy transition-colors">
+                                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+                                </svg>
+                                Community Forum
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12">
+        <div class="container mx-auto px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="h-8 w-8 rounded-lg bg-gradient-to-r from-navy to-navy-light"></div>
+                        <span class="text-xl font-bold">Confidex</span>
+                    </div>
+                    <p class="text-white/70">Empowering men to take control of their health and vitality through science-backed solutions.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-white/70 hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="shop.html" class="text-white/70 hover:text-gold transition-colors">Shop</a></li>
+                        <li><a href="education.html" class="text-white/70 hover:text-gold transition-colors">Education</a></li>
+                        <li><a href="methods.html" class="text-white/70 hover:text-gold transition-colors">Methods</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-colors">Shipping Info</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-colors">Returns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="text-white/70">&copy; 2024 Confidex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,25 +1,483 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Confidex - Boost Your Vitality & Confidence</title>
-    <meta name="description" content="Science-backed methods to enhance men's health, vitality and intimate life quality. Expert articles, courses and products for men." />
-    <meta name="author" content="Confidex" />
-    <meta name="keywords" content="men's health, vitality, libido, intimate life, testosterone, wellness" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confidex - Men's Health & Vitality</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: 'hsl(210 82% 25%)',
+                            light: 'hsl(210 70% 35%)',
+                            dark: 'hsl(210 90% 15%)'
+                        },
+                        graphite: {
+                            DEFAULT: 'hsl(210 15% 25%)',
+                            light: 'hsl(210 15% 35%)',
+                            dark: 'hsl(210 20% 15%)'
+                        },
+                        gold: {
+                            DEFAULT: 'hsl(45 85% 58%)',
+                            light: 'hsl(45 80% 68%)',
+                            dark: 'hsl(45 90% 48%)'
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, hsl(210 82% 25%), hsl(210 70% 35%))',
+                        'gradient-gold': 'linear-gradient(135deg, hsl(45 85% 58%), hsl(45 80% 68%))',
+                        'gradient-hero': 'linear-gradient(135deg, hsl(210 90% 15%), hsl(210 82% 25%), hsl(210 70% 35%))'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --background: 0 0% 98%;
+            --foreground: 210 20% 15%;
+            --navy: 210 82% 25%;
+            --navy-light: 210 70% 35%;
+            --navy-dark: 210 90% 15%;
+            --graphite: 210 15% 25%;
+            --gold: 45 85% 58%;
+            --gold-light: 45 80% 68%;
+            --gold-dark: 45 90% 48%;
+        }
+        
+        body {
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+        }
+        
+        .bg-navy { background-color: hsl(var(--navy)); }
+        .bg-gold { background-color: hsl(var(--gold)); }
+        .text-navy { color: hsl(var(--navy)); }
+        .text-gold { color: hsl(var(--gold)); }
+        .text-white { color: white; }
+        .border-gold { border-color: hsl(var(--gold)); }
+        .bg-gold\/10 { background-color: hsl(var(--gold) / 0.1); }
+        .border-gold\/20 { border-color: hsl(var(--gold) / 0.2); }
+        .text-gold-dark { color: hsl(var(--gold-dark)); }
+        .bg-navy\/90 { background-color: hsl(var(--navy) / 0.9); }
+        .bg-navy\/70 { background-color: hsl(var(--navy) / 0.7); }
+        .text-white\/80 { color: rgb(255 255 255 / 0.8); }
+        .text-white\/70 { color: rgb(255 255 255 / 0.7); }
+        .border-white\/20 { border-color: rgb(255 255 255 / 0.2); }
+        
+        .transition-smooth { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover\:scale-105:hover { transform: scale(1.05); }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            outline: none;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, hsl(45 85% 58%), hsl(45 80% 68%));
+            color: hsl(210 20% 15%);
+            padding: 0.75rem 2rem;
+            font-size: 1.125rem;
+        }
+        
+        .btn-hero {
+            background: hsl(var(--navy));
+            color: white;
+            padding: 0.75rem 2rem;
+            font-size: 1.125rem;
+            border: 1px solid hsl(var(--navy));
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: hsl(var(--navy));
+            padding: 0.5rem 1rem;
+            border: 1px solid hsl(var(--navy));
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: hsl(var(--navy));
+            padding: 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu {
+            display: none;
+        }
+        
+        .mobile-menu.open {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+            .mobile-menu.open {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur">
+        <div class="container mx-auto px-8 flex h-16 items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="h-8 w-8 rounded-lg bg-gradient-primary"></div>
+                <span class="text-xl font-bold text-navy">Confidex</span>
+            </a>
 
-    <meta property="og:title" content="Men's Health - Boost Your Vitality & Confidence" />
-    <meta property="og:description" content="Science-backed methods to enhance men's health, vitality and intimate life quality. Join 15,000+ men in our community." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-smooth hover:scale-105">Home</a>
+                <a href="education.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-smooth hover:scale-105">Education</a>
+                <a href="news.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-smooth hover:scale-105">News</a>
+                <a href="shop.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-smooth hover:scale-105">Shop</a>
+                <a href="methods.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-smooth hover:scale-105">Methods</a>
+                <a href="intimacy.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-smooth hover:scale-105">Intimacy</a>
+                <a href="courses.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-smooth hover:scale-105">Courses</a>
+                <a href="forum.html" class="text-sm font-medium text-gray-700 hover:text-navy transition-smooth hover:scale-105">Forum</a>
+            </nav>
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
+            <!-- Actions -->
+            <div class="flex items-center space-x-4">
+                <button class="btn btn-ghost hidden sm:flex">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                <button class="btn btn-outline hidden sm:flex">
+                    <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    Sign In
+                </button>
+                <button class="btn btn-hero hidden sm:flex">Subscribe</button>
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+                <!-- Mobile Menu Button -->
+                <button class="btn btn-ghost md:hidden" onclick="toggleMobileMenu()">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="menu-icon">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg class="h-4 w-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="close-icon">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-menu md:hidden border-t border-gray-200 bg-white/95 backdrop-blur" id="mobile-menu">
+            <div class="container mx-auto px-8 py-4 space-y-2">
+                <a href="index.html" class="block py-2 text-sm font-medium text-gray-700 hover:text-navy transition-smooth">Home</a>
+                <a href="education.html" class="block py-2 text-sm font-medium text-gray-700 hover:text-navy transition-smooth">Education</a>
+                <a href="news.html" class="block py-2 text-sm font-medium text-gray-700 hover:text-navy transition-smooth">News</a>
+                <a href="shop.html" class="block py-2 text-sm font-medium text-gray-700 hover:text-navy transition-smooth">Shop</a>
+                <a href="methods.html" class="block py-2 text-sm font-medium text-gray-700 hover:text-navy transition-smooth">Methods</a>
+                <a href="intimacy.html" class="block py-2 text-sm font-medium text-gray-700 hover:text-navy transition-smooth">Intimacy</a>
+                <a href="courses.html" class="block py-2 text-sm font-medium text-gray-700 hover:text-navy transition-smooth">Courses</a>
+                <a href="forum.html" class="block py-2 text-sm font-medium text-gray-700 hover:text-navy transition-smooth">Forum</a>
+                <div class="pt-4 space-y-2">
+                    <button class="btn btn-outline w-full">
+                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        Sign In
+                    </button>
+                    <button class="btn btn-hero w-full">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[80vh] flex items-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0">
+            <img 
+                src="public/lovable-uploads/6deeae3b-927b-47cf-9654-34e15f687287.png" 
+                alt="Men's Health and Vitality" 
+                class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/70 to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative container mx-auto px-8">
+            <div class="max-w-2xl">
+                <div class="space-y-6">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-gold/10 border border-gold/20 text-gold-dark text-sm font-medium">
+                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        Boost Your Vitality & Confidence
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight">
+                        Reclaim Your 
+                        <span class="text-gold"> Strength</span>
+                    </h1>
+
+                    <!-- Description -->
+                    <p class="text-xl text-white/80 leading-relaxed">
+                        Science-backed methods to enhance men's health, vitality and intimate life quality. 
+                        Join a community of men who prioritize their wellbeing.
+                    </p>
+
+                    <!-- Benefits -->
+                    <div class="flex flex-wrap gap-6 text-white/70">
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 mr-2 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span>Science-Based</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 mr-2 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                            <span>Confidential</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 mr-2 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            <span>Results</span>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="free-guide.html" class="btn btn-gold text-lg px-8">
+                            Get Free Guide
+                            <svg class="h-5 w-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                        <button class="btn btn-hero text-lg px-8">Learn More</button>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/20">
+                        <div>
+                            <div class="text-2xl font-bold text-gold">15,000+</div>
+                            <div class="text-sm text-white/70">Satisfied Clients</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gold">98%</div>
+                            <div class="text-sm text-white/70">Positive Reviews</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gold">5</div>
+                            <div class="text-sm text-white/70">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Articles Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">Latest Articles</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Stay informed with the latest research and insights on men's health and vitality.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="public/placeholder.svg" alt="Article 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-navy mb-2">Understanding Testosterone Levels</h3>
+                        <p class="text-gray-600 mb-4">Learn about the importance of maintaining healthy testosterone levels and natural ways to support them.</p>
+                        <a href="#" class="text-gold font-medium hover:text-gold-dark transition-smooth">Read More →</a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="public/placeholder.svg" alt="Article 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-navy mb-2">Energy & Stamina Boosters</h3>
+                        <p class="text-gray-600 mb-4">Discover natural supplements and lifestyle changes that can significantly improve your energy levels.</p>
+                        <a href="#" class="text-gold font-medium hover:text-gold-dark transition-smooth">Read More →</a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="public/placeholder.svg" alt="Article 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-navy mb-2">Intimate Health & Wellness</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive guide to maintaining intimate health and improving relationship satisfaction.</p>
+                        <a href="#" class="text-gold font-medium hover:text-gold-dark transition-smooth">Read More →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Products Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">Top Products</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Our most trusted and effective products for men's health and vitality.</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="public/placeholder.svg" alt="Vitality Complex" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-navy mb-2">Vitality Complex</h3>
+                        <p class="text-gray-600 text-sm mb-4">Comprehensive formula for overall men's health and vitality.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-gold">$49.99</span>
+                            <button class="btn btn-gold text-sm px-4 py-2">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="public/placeholder.svg" alt="Testosterone Booster" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-navy mb-2">Testosterone Booster</h3>
+                        <p class="text-gray-600 text-sm mb-4">Natural ingredients to support healthy testosterone levels.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-gold">$39.99</span>
+                            <button class="btn btn-gold text-sm px-4 py-2">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="public/placeholder.svg" alt="Energy Stamina" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-navy mb-2">Energy Stamina</h3>
+                        <p class="text-gray-600 text-sm mb-4">Boost your energy and endurance naturally.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-gold">$34.99</span>
+                            <button class="btn btn-gold text-sm px-4 py-2">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="public/placeholder.svg" alt="Themra Epimedium" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-navy mb-2">Themra Epimedium</h3>
+                        <p class="text-gray-600 text-sm mb-4">Traditional herbal formula for intimate health.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-gold">$59.99</span>
+                            <button class="btn btn-gold text-sm px-4 py-2">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weekly Tips Section -->
+    <section class="py-16 bg-navy text-white">
+        <div class="container mx-auto px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Weekly Health Tips</h2>
+                <p class="text-white/80 max-w-2xl mx-auto">Get actionable advice every week to improve your health and vitality.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white/10 rounded-lg p-6 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-3 text-gold">Tip #1: Morning Routine</h3>
+                    <p class="text-white/80">Start your day with 10 minutes of stretching and deep breathing to boost energy and reduce stress.</p>
+                </div>
+                <div class="bg-white/10 rounded-lg p-6 backdrop-blur">
+                    <h3 class="text-xl font-semibold mb-3 text-gold">Tip #2: Hydration</h3>
+                    <p class="text-white/80">Drink a glass of water with lemon first thing in the morning to kickstart your metabolism.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-8 text-center">
+            <h2 class="text-3xl font-bold text-navy mb-4">Stay Updated</h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Get the latest health tips, product updates, and exclusive offers delivered to your inbox.</p>
+            <div class="max-w-md mx-auto">
+                <div class="flex gap-2">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent">
+                    <button class="btn btn-gold px-6 py-3">Subscribe</button>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">We respect your privacy. Unsubscribe at any time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12">
+        <div class="container mx-auto px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="h-8 w-8 rounded-lg bg-gradient-primary"></div>
+                        <span class="text-xl font-bold">Confidex</span>
+                    </div>
+                    <p class="text-white/70">Empowering men to take control of their health and vitality through science-backed solutions.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-white/70 hover:text-gold transition-smooth">Home</a></li>
+                        <li><a href="shop.html" class="text-white/70 hover:text-gold transition-smooth">Shop</a></li>
+                        <li><a href="education.html" class="text-white/70 hover:text-gold transition-smooth">Education</a></li>
+                        <li><a href="methods.html" class="text-white/70 hover:text-gold transition-smooth">Methods</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-smooth">Contact Us</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-smooth">FAQ</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-smooth">Shipping Info</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-smooth">Returns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-smooth">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-smooth">Terms of Service</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-gold transition-smooth">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="text-white/70">&copy; 2024 Confidex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            mobileMenu.classList.toggle('open');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+    </script>
+</body>
 </html>
