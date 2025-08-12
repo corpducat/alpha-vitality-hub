@@ -1,0 +1,27 @@
+/*
+Theme Name: Confidex
+Theme URI: https://example.com/confidex
+Author: Your Name
+Author URI: https://example.com
+Description: WooCommerce-ready theme built from existing HTML/Tailwind assets.
+Version: 1.0.0
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: confidex
+Tags: e-commerce, woocommerce, tailwind, responsive
+*/
+
+/* minimal fallbacks if Tailwind classes missing in WP context */
+.container{max-width:1200px;margin:0 auto;padding-left:1rem;padding-right:1rem}
+.bg-gradient-dark{background:linear-gradient(180deg,#0e0f13 0%,#1a1c23 100%)}
+.bg-gradient-primary{background:linear-gradient(135deg,#1f5eff 0%,#00d4ff 100%)}
+.bg-gradient-gold{background:linear-gradient(135deg,#e5c558 0%,#f2a900 100%)}
+.text-gold{color:#e5c558}
+.text-navy{color:#0f1b3d}
+.border-border\/50{border-color:rgba(0,0,0,.1)}
+.backdrop-blur{backdrop-filter:saturate(180%) blur(6px)}
+.hidden{display:none}
+.supports-[backdrop-filter]:bg-background\/60{background-color:rgba(255,255,255,.6)}
+.bg-background\/95{background-color:rgba(255,255,255,.95)}
